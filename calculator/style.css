@@ -1,0 +1,128 @@
+/* Project-local stylesheet for Calculator (self-contained) */
+
+/* Shared baseline theme */
+:root {
+  --bg: #0e0f17;
+  --bg-alt: #131422;
+  --text: #e6e8ef;
+  --muted: #b7b9c8;
+  --accent: #7c5cff;
+  --accent-2: #25c2a0;
+  --danger: #ff4d6d;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f6f7fb;
+  --bg-alt: #ffffff;
+  --text: #1f2432;
+  --muted: #5a6074;
+  --accent: #5a3fff;
+  --accent-2: #0fa87a;
+  --danger: #d62839;
+  --card: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(0, 0, 0, 0.07);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+html, body { height: 100%; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 15% 20%, #151734, var(--bg)) no-repeat fixed;
+}
+
+.app { min-height: 100vh; display: grid; place-items: center; padding: 32px; }
+.card { width: min(900px, 92vw); background: var(--card); border: 1px solid var(--card-border); backdrop-filter: saturate(140%) blur(14px); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.header { margin-bottom: 18px; }
+.header-top { display: flex; align-items: center; gap: 12px; }
+h1 { margin: 0 0 8px; font-weight: 700; letter-spacing: 0.2px; }
+.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.btn, .btn-primary, .btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: var(--radius-xs); border: 1px solid transparent; font-weight: 600; cursor: pointer; transition: transform 0.06s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+.btn-primary { background: linear-gradient(180deg, var(--accent), #6a4bff); color: white; box-shadow: 0 8px 20px rgba(124, 92, 255, 0.35); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.btn-danger { background: linear-gradient(180deg, var(--danger), #e03a52); color: white; box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35); }
+.btn-danger:disabled { opacity: 0.6; cursor: not-allowed; }
+.controls { display: grid; gap: 12px; }
+.controls--2 { grid-template-columns: 1fr 1fr; }
+
+.input-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin: 16px 0 6px; }
+input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: var(--radius-xs); border: 1px solid var(--card-border); background: var(--bg-alt); color: var(--text); outline: none; }
+select.hidden, .hidden { display: none !important; }
+.status { min-height: 1.25em; color: var(--muted); }
+.error-box { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-xs); border: 1px solid rgba(255, 0, 0, 0.25); color: #ffdfe4; background: rgba(255, 77, 109, 0.12); }
+
+.theme-toggle { width: 40px; height: 40px; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--card-border); color: var(--text); cursor: pointer; }
+
+.display { display: grid; gap: 4px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); }
+.expression { min-height: 1.25em; color: var(--muted); }
+.result { font-size: 2.2rem; font-weight: 700; letter-spacing: 0.5px; }
+.grid { margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.key { padding: 14px 0; border-radius: var(--radius-xs); border: 1px solid var(--card-border); background: var(--bg-alt); color: var(--text); font-weight: 600; cursor: pointer; }
+.key--op { background: linear-gradient(180deg, var(--accent-2), #1aa686); color: white; }
+.key--fn { background: linear-gradient(180deg, #58607c, #3a3f54); color: white; }
+.key--eq { background: linear-gradient(180deg, var(--accent), #6a4bff); color: white; }
+.key--wide { grid-column: span 2; }
+
+.time { font-size: 3rem; font-weight: 700; text-align: center; padding: 16px; border-radius: var(--radius-sm); background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid var(--card-border); }
+
+.weather-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.temp-block { display: flex; align-items: baseline; gap: 6px; }
+.temp { font-size: 3rem; font-weight: 800; }
+.description { color: var(--muted); }
+.weather-extra { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.weather-item { display: flex; justify-content: space-between; background: var(--bg-alt); border: 1px solid var(--card-border); border-radius: var(--radius-xs); padding: 10px 12px; }
+.forecast { margin-top: 18px; }
+.forecast-title { margin: 0 0 8px; }
+.forecast-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.forecast-card { background: var(--bg-alt); border: 1px solid var(--card-border); border-radius: var(--radius-xs); padding: 12px; text-align: center; }
+.f-day { color: var(--muted); margin: 0 0 4px; }
+.f-temp { font-weight: 700; margin: 0; }
+.f-desc { margin: 2px 0 0; color: var(--muted); }
+
+.nav { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+.nav a { text-decoration: none; padding: 10px 12px; border-radius: var(--radius-xs); border: 1px solid var(--card-border); background: var(--bg-alt); color: var(--text); }
+
+/* Calculator-specific UI accents */
+:root {
+  --accent: #ff7b3e; /* vibrant orange for calc */
+  --accent-2: #ffb703;
+}
+
+.app { /* angular, energetic background */
+  background: radial-gradient(900px 600px at 80% 20%, #1a1426, #0e0f17),
+              conic-gradient(from 210deg at 50% 50%, rgba(255, 123, 62, 0.1), transparent 35%, rgba(255, 183, 3, 0.08) 55%, transparent 75%);
+}
+
+.card {
+  border-radius: 16px; /* a bit sharper */
+}
+
+.header h1 { font-weight: 800; letter-spacing: 0.3px; }
+
+.result { font-size: 2.5rem; }
+.expression { letter-spacing: 0.25px; }
+
+/* Emphasize numeric alignment */
+.result, .expression { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+
+.key { transition: transform 0.06s ease, box-shadow 0.2s ease; }
+.key:hover { transform: translateY(-1px); }
+.key:active { transform: translateY(0); }
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .result { font-size: 2rem; }
+  .grid { gap: 8px; }
+  .key { padding: 12px 0; }
+}
